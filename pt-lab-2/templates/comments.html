@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Комментарии</h1>
+<form method="post">
+  <label for="body">Новый комментарий</label>
+  <textarea id="body" name="body" rows="3" required></textarea>
+  <button type="submit">Опубликовать</button>
+</form>
+<h2>Опубликованные комментарии</h2>
+{% for comment in comments %}
+  <div class="comment">{{ comment["body"]|safe }}</div>
+{% else %}
+  <p>Пока комментариев нет.</p>
+{% endfor %}
+{% endblock %}

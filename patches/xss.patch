@@ -1,0 +1,11 @@
+--- a/templates/comments.html
++++ b/templates/comments.html
+@@ -8,7 +8,7 @@
+ </form>
+ <h2>Опубликованные комментарии</h2>
+ {% for comment in comments %}
+-  <div class="comment">{{ comment["body"]|safe }}</div>
++  <div class="comment">{{ comment["body"] }}</div>
+ {% else %}
+   <p>Пока комментариев нет.</p>
+ {% endfor %}

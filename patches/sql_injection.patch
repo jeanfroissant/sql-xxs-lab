@@ -1,0 +1,20 @@
+--- a/app.py
++++ b/app.py
+@@ -49,14 +49,10 @@
+         username = request.form.get("username", "")
+         password = request.form.get("password", "")
+ 
+-        # INTENTIONALLY VULNERABLE FOR THIS LOCAL SECURITY LAB:
+-        # user input is concatenated into SQL instead of being parameterized.
+-        query = (
+-            "SELECT * FROM users "
+-            f"WHERE username = '{username}' AND password = '{password}'"
+-        )
++        # FIX: pass user input as SQL parameters, never concatenate it into SQL.
++        query = "SELECT * FROM users WHERE username = ? AND password = ?"
+         with get_db() as db:
+-            user = db.execute(query).fetchone()
++            user = db.execute(query, (username, password)).fetchone()
+ 
+         if user:
+             session["username"] = user["username"]
